@@ -1,0 +1,11 @@
+import mongoose from 'mongoose';
+import env from './env.js';
+
+/**
+ * Connect to MongoDB using Mongoose.
+ */
+export async function connectDB() {
+  const conn = await mongoose.connect(env.mongoUri);
+  console.log(`MongoDB connected: ${conn.connection.host}`);
+  return conn;
+}
